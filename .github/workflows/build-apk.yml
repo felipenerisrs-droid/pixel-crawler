@@ -44,6 +44,18 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - name: Instalar ImageMagick (para gerar o ícone)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq imagemagick
+
+      - name: Conferir arquivos do repositório
+        run: |
+          ls -la
+          for f in customize.sh debug.keystore "${{ matrix.html }}" "${{ matrix.icon }}"; do
+            test -f "$f" || { echo "FALTA O ARQUIVO: $f (envie-o para a página principal do repositório)"; exit 1; }
+          done
+
       - name: Preparar o projeto Capacitor
         run: |
           mkdir -p build/www
